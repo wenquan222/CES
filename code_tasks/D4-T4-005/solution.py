@@ -10,7 +10,8 @@ def montgomery_ladder(k: int, gx: int, gy: int, p: int, a: int) -> tuple:
             return x2, y2
         if x2 == 0 and y2 == 0:
             return x1, y1
-        if x1 == x2 and y1 != y2:
+        if x1 == x2 and (y1 + y2) % p == 0:
+            # Mutually inverse points, and the doubling of a point with y = 0: both give O.
             return 0, 0
         if x1 == x2 and y1 == y2:
             lam = (3 * x1 * x1 + a) * modinv(2 * y1, p) % p

@@ -27,15 +27,17 @@ def test_all_different():
     assert result == b'\x0F' * 16  # the bit-level majority of 11110000
 
 def test_two_faults():
-    """Two faulty paths -> recovery still possible (the core advantage of TMR)."""
+    """Opposite all-zero and all-one faults cancel in this particular bitwise vote.
+
+    (a & FF) | (a & 00) | (FF & 00) = a, so this specific pair of opposite faults
+    returns the correct bytes exactly. That is a property of these two fault values,
+    not a guarantee for two arbitrary faulty replicas.
+    """
     correct = bytes(range(16))
     fault1 = b'\xFF' * 16
     fault2 = b'\x00' * 16
     result = tmr_voter(correct, fault1, fault2)
-    # Byte by byte: correct[i] vs FF vs 00 -> correct only where correct[i] is on the majority side
-    # When all three differ, the majority is taken bit by bit
-    # Check that it is at least close to correct under majority-vote semantics
-    assert len(result) == 16
+    assert result == correct
 
 def test_single_byte_majority():
     """Single-byte majority vote."""
