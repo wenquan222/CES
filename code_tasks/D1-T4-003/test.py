@@ -71,7 +71,8 @@ def test_singular_covariance():
     templates = {}
     for k in range(5):
         mu = np.random.randn(D)
-        cov = np.outer(np.random.randn(D), np.random.randn(D))  # rank-1 -> singular
+        v = np.random.randn(D)
+        cov = np.outer(v, v)  # rank-1 -> singular, symmetric positive semidefinite
         templates[k] = (mu, cov)
     test = np.random.randn(D)
     # Must not crash; should return a finite value (or -1e18)
